@@ -1,0 +1,11 @@
+test_current_and_future_outcomes_cannot_change_pregame_features (__main__.Checks.test_current_and_future_outcomes_cannot_change_pregame_features) ... ok
+test_duplicate_game_rejected (__main__.Checks.test_duplicate_game_rejected) ... ok
+test_epa_features_and_full_fit_on_unit_fixture (__main__.Checks.test_epa_features_and_full_fit_on_unit_fixture) ... ok
+test_missing_score_rejected (__main__.Checks.test_missing_score_rejected) ... ok
+test_same_day_row_order_invariance (__main__.Checks.test_same_day_row_order_invariance) ... ok
+test_separate_metric_recomputation (__main__.Checks.test_separate_metric_recomputation) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.067s
+
+OK

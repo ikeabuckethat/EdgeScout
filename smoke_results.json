@@ -1,0 +1,51 @@
+{
+  "scope": "Partial real-data smoke test only; 1999 first 23 schedule rows; EPA unavailable; not ES-NFL-001 validation",
+  "audit": {
+    "rows": 23,
+    "missing": {
+      "game_id": 0,
+      "season": 0,
+      "game_type": 0,
+      "week": 0,
+      "gameday": 0,
+      "away_team": 0,
+      "away_score": 0,
+      "home_team": 0,
+      "home_score": 0,
+      "location": 0,
+      "away_rest": 0,
+      "home_rest": 0
+    },
+    "duplicate_rows": 0,
+    "duplicate_game_ids": 0,
+    "season_counts": {
+      "1999": 23
+    },
+    "ties": 0
+  },
+  "train_n": 15,
+  "test_n": 8,
+  "metrics": {
+    "elo_prob": {
+      "n": 8,
+      "brier": 0.24982607583855226,
+      "log_loss": 0.6928397213750426,
+      "mean_probability": 0.5756207721550606,
+      "observed_home_win_rate": 0.5
+    },
+    "schedule_only_logistic_prob": {
+      "n": 8,
+      "brier": 0.2511109748397114,
+      "log_loss": 0.6953740819752021,
+      "mean_probability": 0.4666687108003393,
+      "observed_home_win_rate": 0.5
+    },
+    "base_rate": {
+      "n": 8,
+      "brier": 0.2511111111111111,
+      "log_loss": 0.6953743557346355,
+      "mean_probability": 0.4666666666666667,
+      "observed_home_win_rate": 0.5
+    }
+  }
+}
