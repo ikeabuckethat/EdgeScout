@@ -155,6 +155,23 @@ def full(data,out,download):
     games,sa=audit_schedule(raw,YEARS)
     raw_team=pd.concat([pd.read_csv(p,low_memory=False) for p in paths[1:]],ignore_index=True)
     dump({'raw_rows':len(raw_team),'raw_missing':{k:int(v) for k,v in raw_team.isna().sum().items()}},out/'raw_team_audit.json')
+        # Harmonize historical franchise abbreviations
+    raw_team = raw_team.copy()
+    for col in ("team", "opponent_team"):
+        raw_team.loc[
+            (raw_team[col].isin(["LA", "LAR"])) &
+            (raw_team["season"] <= 2015), col
+        ] = "STL"
+
+        raw_team.loc[
+            (raw_team[col] == "LAC") &
+            (raw_team["season"] <= 2016), col
+        ] = "SD"
+
+        raw_team.loc[
+            (raw_team[col] == "LV") &
+            (raw_team["season"] <= 2019), col
+        ] = "OAK"
     teams,ta=audit_team(raw_team,games); dump({'schedule':sa,'team':ta},out/'audit.json')
     d=features(games,teams); d.to_csv(out/'features.csv',index=False)
     train=d[d.season.between(2013,2019)]; val=d[d.season.between(2020,2022)]; test=d[d.season.between(2023,2025)].copy()
