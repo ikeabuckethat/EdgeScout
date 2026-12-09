@@ -1,0 +1,29 @@
+name: Historical NFL research
+on:
+  workflow_dispatch:
+  # Uncomment only if periodic historical-data re-audits are desired:
+  # schedule:
+  #   - cron: '23 12 * * 2'
+permissions:
+  contents: read
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install -r requirements.txt
+      - run: python pipeline.py --smoke && python verify.py
+      - run: python pipeline.py --download
+      - run: python independent_metrics.py results/holdout_predictions.csv --out results/independent_holdout.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: edgescout-historical-research
+          path: |
+            data/
+            results/
+          retention-days: 7
